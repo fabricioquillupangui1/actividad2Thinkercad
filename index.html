@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encender un foco si la distancia es mayor a 100cm si es menor encender una alarma</title>
+</head>
+<body>
+    <a href="index.html">visitar primer deber</a><br>
+<a href="segundoDeber.html">visitar segundo deber</a><br>
+    <a href="tercerDeber.html">visitar tercer deber</a><br>
+     <a href="actividad1Thinkercad.html">visitar Acividad 1</a><br>
+      <a href="actividad3Thinkercad.html">visitar Actividad 3</a><br>
+    <a href="actividad3Thinkercad.html">visitar Actividad 4</a>
+    <h2 align="center">ARDUINO</h2>
+
+    <h2 align="center">TÍTULO DE LA PRÁCTICA<br>
+"Encender un led si la distancia es mayor a 100cm si es menor encender una alarma"</h2>
+ <p>Utilizar una única función para encender y apagar el led y la alarma</p>
+<h2>Introducción</h2>
+<p>Los sensores ultrasónicos son dispositivos electrónicos que permiten medir la distancia a un objeto mediante la emisión y recepción de ondas sonoras de alta frecuencia, inaudibles para el oído humano. Estos sensores funcionan enviando un pulso ultrasónico a través de un emisor y midiendo el tiempo que tarda el eco en regresar desde el objeto al receptor. Esta técnica, similar al sonar utilizado en los submarinos, es ampliamente utilizada en robótica, automatización y sistemas de seguridad para detectar la proximidad de objetos sin contacto físico.
+
+En este proyecto, se busca controlar dos dispositivos, un LED y una alarma (buzzer), en función de la distancia medida por un sensor ultrasónico. Para ello, se utiliza un sensor con un pin trigger para iniciar la emisión de pulsos y un pin echo para recibir el tiempo del eco. La lógica implementada consiste en encender el LED cuando la distancia sea mayor a 100 centímetros, indicando una zona segura, y activar la alarma cuando la distancia sea menor, alertando sobre la proximidad de un objeto. Este control se realiza mediante una única función que gestiona ambos dispositivos, optimizando así el código y su mantenimiento.</p>
+<h2>OBJETIVOS</h2>
+<p>Objetivo General:<br>
+• Desarrollar un sistema de control que utilice un sensor ultrasónico para medir la distancia y, en función de esta medición, activar un LED o una alarma, optimizando el uso de los componentes mediante una función única que gestione ambos dispositivos.<br>
+Objetivos Específicos:<br>
+• Implementar la lectura precisa de distancia utilizando un sensor ultrasónico con los pines trigger y echo, para obtener datos confiables que permitan determinar si un objeto se encuentra a más o menos de 100 cm<br>
+• Diseñar y programar una función única que controle el encendido y apagado simultáneo del LED y la alarma, asegurando que solo uno de estos dispositivos esté activo según la distancia medida.<br>
+• Verificar y ajustar el sistema mediante pruebas prácticas que garanticen el correcto funcionamiento del sensor y la respuesta inmediata del LED y la alarma, asegurando la estabilidad y precisión del sistema en diferentes condiciones.
+
+<h3>MARCO TEÓRICO</h3>
+<p><strong>Conceptos importantes</strong></p>
+<ul>
+  <li><strong>Arduino:</strong>  Plataforma de hardware libre basada en una placa con un microcontrolador, usada para crear proyectos electrónicos.   </li>
+  <li><strong>Leds:</strong>   Dispositivos emisores de luz que se encienden al recibir corriente eléctrica en una dirección específica.  </li>
+  <li><strong>Resistencias:</strong> Componentes que limitan el paso de corriente eléctrica, protegiendo otros elementos del circuito como los LEDs.  </li>
+  <li><strong>Cables de conexión:</strong>   Conductores utilizados para unir componentes electrónicos y permitir el flujo de corriente en el circuito.  </li>
+<li><strong>Buzzer:</strong>  Dispositivo electrónico que emite un sonido cuando recibe corriente eléctrica, usado para alarmas o alertas sonoras en proyectos electrónicos.  </li>
+<li><strong>Sensor ultrasónico HC-SR04:</strong>   Sensor que mide distancia enviando ondas ultrasónicas y calculando el tiempo que tarda el eco en regresar, permitiendo detectar objetos sin contacto físico. </li>
+</ul>
+<img src="https://manualarduinos52.wordpress.com/wp-content/uploads/2013/12/p8_bb.png" width="800">
+
+<h3>Tabla explicativa de conceptos en relación al código</h3>
+
+      <table>
+        <tr><th>Concepto</th><th>	Función en el proyecto</th><th>	Puntos clave usados en el código<th></tr>
+        <tr><td>Buzzer</td><td>Emitir alarma sonora cuando la distancia es menor o igual a 100 cm</td><td>Se controla con tone() para sonar y noTone() para apagar</td></tr>
+        <tr><td>Sensor ultrasónico HC-SR04</td><td>Medir distancia al objeto mediante ondas ultrasónicas</td><td>Uso de pines Trig y Echo; se mide duración del eco con pulseIn() para calcular distancia</td></tr>
+      <tr><td>Led(foco)</td><td>Indicar visualmente que la distancia es mayor a 100 cm</td><td>Se controla con digitalWrite() para encender o apagar</td></tr>
+    </table>
+
+<div class="materiales">
+        <h2>🔧 MATERIALES Y EQUIPO - Práctica de Arduino</h2>
+        <ul>
+ <li>1 Placa Arduino UNO</li>
+<li>1 Sensor ultrasónico HC-SR04</li>
+<li>1 LED (foco indicador)</li>
+<li>1 Resistencia de 220 ohm para el LED</li>
+<li>1 Buzzer activo</li>
+<li>1 Protoboard (placa de pruebas)</li>
+<li>Cables de conexión tipo macho-macho</li>
+<li>Cable USB para conectar Arduino al computador</li>
+<li>Computador con plataforma Tinkercad o Arduino IDE</li>
+
+</ul>
+    </div>
+  <h3>PROCEDIMIENTO</h3>
+ <h1>Código usado en la práctica </h1>
+<p>
+    <table border="1">
+// Definición de pines
+const int trigPin = 5;       // Pin digital 5 conectado al pin Trig del sensor ultrasónico<br>
+const int echoPin = 4;       // Pin digital 4 conectado al pin Echo del sensor ultrasónico<br>
+const int buzzerPin = 7;     // Pin digital 7 conectado al buzzer (alarma sonora)<br>
+const int ledPin = 3;        // Pin digital 3 conectado al LED (foco)<br>
+<br>
+long distancia;              // Variable para almacenar la distancia medida en centímetros<br>
+<br>
+void setup() {<br>
+  pinMode(trigPin, OUTPUT);      // Configura el pin Trig como salida<br>
+  pinMode(echoPin, INPUT);       // Configura el pin Echo como entrada<br>
+  pinMode(ledPin, OUTPUT);       // Configura el pin del LED como salida<br>
+  pinMode(buzzerPin, OUTPUT);    // Configura el pin del buzzer como salida<br>
+  Serial.begin(9600);            // Inicia la comunicación serial a 9600 baudios para mostrar la distancia<br>
+}<br>
+<br>
+void loop() {<br>
+  // Enviar un pulso ultrasónico para comenzar la medición<br>
+  digitalWrite(trigPin, LOW);      // Asegura que el Trig esté en bajo antes de enviar el pulso<br>
+  delayMicroseconds(2);           // Espera 2 microsegundos<br>
+  digitalWrite(trigPin, HIGH);    // Envía un pulso de 10 microsegundos al Trig<br>
+  delayMicroseconds(10);          // Mantiene el Trig en alto por 10 microsegundos<br>
+  digitalWrite(trigPin, LOW);     // Detiene el pulso<br>
+<br>
+  // Lee el tiempo que tarda el pulso en volver (eco)<br>
+  long duracion = pulseIn(echoPin, HIGH);  // Mide el tiempo en microsegundos que el Echo está en HIGH<br>
+<br>
+  // Calcula la distancia usando la fórmula: distancia (cm) = tiempo / 58.2<br>
+  distancia = duracion / 58.2;<br>
+<br>
+  // Muestra la distancia en el monitor serial<br>
+  Serial.print("Distancia: ");<br>
+  Serial.print(distancia);        // Imprime la distancia medida<br>
+  Serial.println(" cm");          // Imprime las unidades (cm)<br>
+<br>
+  // Llama a la función que decide si encender foco o alarma dependiendo de la distancia<br>
+  controlarDispositivos(distancia >= 100);  // Si la distancia es mayor o igual a 100 cm, se enciende el foco<br>
+<br>
+  delay(200);  // Espera 200 milisegundos antes de la siguiente medición<br>
+}<br>
+<br>
+// Función que enciende el foco (LED) si la distancia es mayor o igual a 100 cm<br>
+// Si la distancia es menor, enciende la alarma (buzzer)<br>
+void controlarDispositivos(bool distanciaMayorA100) {<br>
+  if (distanciaMayorA100) {<br>
+    digitalWrite(ledPin, HIGH);   // Enciende el LED (foco)<br>
+    noTone(buzzerPin);           // Apaga el buzzer (no genera tono)<br>
+  } else {<br>
+    digitalWrite(ledPin, LOW);    // Apaga el LED (foco)<br>
+    tone(buzzerPin, 1000);        // Enciende el buzzer con un tono de 1000 Hz<br>
+  }<br>
+}<br>
+
+</table>
+
+</p>
+<h3>ANÁLISIS Y DISCUSIÓN</h3>
+  <h2>Preguntas y Respuestas sobre la Práctica</h2>
+<ol>
+  <li>
+    <strong>¿Qué sensor se utiliza para medir la distancia?</strong><br>
+    Se utiliza el sensor ultrasónico HC-SR04, que emite ondas de sonido y mide el tiempo que tarda el eco en regresar.
+  </li>
+
+  <li>
+    <strong>¿Cuál es la función del pin trigger en el sensor ultrasónico?</strong><br>
+    El pin trigger se encarga de enviar un pulso para iniciar la medición de distancia.
+  </li>
+
+  <li>
+    <strong>¿Cómo se calcula la distancia en el proyecto?</strong><br>
+    Se mide el tiempo del eco con <code>pulseIn()</code> y se divide entre 58.2 para obtener la distancia en centímetros.
+  </li>
+
+  <li>
+    <strong>¿Qué ocurre cuando la distancia es mayor a 100 cm?</strong><br>
+    Se enciende un LED (foco) como indicador visual y se apaga la alarma (buzzer).
+  </li>
+
+  <li>
+    <strong>¿Qué pasa cuando la distancia es menor o igual a 100 cm?</strong><br>
+    Se apaga el LED y se activa la alarma sonora mediante el buzzer.
+  </li>
+
+  <li>
+    <strong>¿Para qué se usa la función <code>controlarDispositivos()</code>?</strong><br>
+    Para encender o apagar el LED y el buzzer con una única función, según la distancia medida.
+  </li>
+
+  <li>
+    <strong>¿Qué componente se usa para emitir sonido?</strong><br>
+    Se utiliza un buzzer activo, que puede emitir un tono al recibir una señal eléctrica con la función <code>tone()</code>.
+  </li>
+
+  <li>
+    <strong>¿Qué programa se usa para simular o cargar el código?</strong><br>
+    Se puede usar la plataforma Tinkercad para simular o el IDE de Arduino para cargar el código a la placa.
+  </li>
+</ol>
+   
+    <div class="seccion">
+        <h2>📝 Conclusiones de la Práctica</h2>
+        <p>
+<ol>
+  <li>
+    La implementación del sensor ultrasónico HC-SR04 permite medir distancias de forma precisa y sin contacto físico, lo cual es ideal para aplicaciones de seguridad o automatización.
+  </li>
+  <li>
+    El uso de una única función para controlar tanto el LED como el buzzer facilita la organización del código y mejora su mantenimiento.
+  </li>
+  <li>
+    Integrar señales visuales (LED) y auditivas (buzzer) permite ofrecer retroalimentación inmediata al usuario según la distancia detectada.
+  </li>
+  <li>
+    Esta práctica fortalece los conocimientos en electrónica básica, uso de sensores y programación estructurada con Arduino.
+  </li>
+</ol>
+    </div>
+<h3>ANEXOS</h3>
+    <h2><strong> Capturas de pantalla del simulador</strong> </h2>
+    <h3>Comprobación de encendido de buzzer y led</h3>
+<div class="contenedor-imagenes">
+        <figure>
+            <img src="https://i.postimg.cc/y8mXVH50/menor100.png"width="600">
+        <figcaption>Figura 1: distancia menor a 100cm</figcaption>
+        </figure>
+</div>
+<div class="contenedor-imagenes">
+        <figure>
+            <img src="https://i.postimg.cc/7PzNB0VB/mayor100.png"width="600">
+        <figcaption>Figura 2: distancia mayor a 100cm</figcaption>
+        </figure>
+</div>
+<div class="contenedor-imagenes">
+        <figure>
+            <img src="https://i.postimg.cc/9f3mB3Fg/figura3.png"width="600">
+        <figcaption>Figura 3: Práctica y codigo usado</figcaption>
+        </figure>
+</div>
+<div class="contenedor-imagenes">
+        <figure>
+            <img src="https://i.postimg.cc/rmPYSTqK/figu4.png"width="600">
+        <figcaption>Figura 4: Prueba de distancias encendido de alarma</figcaption>
+        </figure>
+</div>
+    <h2><strong> Esquemas de conexión en Tinkercad</strong><a href="https://www.tinkercad.com/things/9NKf0Zb8pHp-fabricio-quillupangui/editel?returnTo=https%3A%2F%2Fwww.tinkercad.com%2Fdashboard">Dar click aquí</a> </h2>
+  <h3>Esquemático de conexiones de la práctica</h3>
+    <img src="https://i.postimg.cc/L593W0vj/esquematicohc-sr04.png"width="1000">
+
+
+    <h2>Simulación de Thinkercad</h2>
+  
+    <iframe width="725" height="453" src="https://www.tinkercad.com/embed/9NKf0Zb8pHp?editbtn=1" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe>
+</body>
+</html>
